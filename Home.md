@@ -1,1 +1,5 @@
-Welcome to the mpmt-board wiki!
+# MPMT board
+
+[[ZYNQ installation|MPTM-board-documentation-‐-ZYNQ]]
+
+[[SAMA installation|MPTM-board-documentation-‐-ATSAMA5D27‐SOM]]
