@@ -149,45 +149,51 @@ sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:fuse:0x00460ff7
 In order to boot Linux operating system some files are needed: device tree, Linux kernel image and root
 file system. By default Linux root filesystem is loaded in RAM
 
-SAMA5D27 device tree
-:       at91-sama5d27_som1_ek.dtb
+#### SAMA5D27 device tree
+* at91-sama5d27_som1_ek.dtb
 
-Linux kernel
-:       zImage
+#### Linux kernel
+* zImage
 
-Root file system
-:       rootfs.cpio.gz
+#### Root file system
+* rootfs.cpio.gz
 
 These files can be fetched by U-Boot from different media (network, microSD, eMMC). By default U-Boot try 
 to download them from network using TFTP protocol, but through UART0 (JDEB1 connector) user can interrupt 
 U-Boot autoboot hitting a key after U-Boot banner.
 
-boot from network (TFTP) [default]
-:       run bootnet
+#### boot from network (TFTP) [default]
+```
+run bootnet
+```
 
-boot from on-board eMMC
-:       run bootmmc
+#### boot from on-board eMMC
+```
+run bootmmc
+```
 
-boot from microSD
-:       run bootsd
+#### boot from microSD
+```
+run bootsd
+```
 
 ### Boot server setup
 
 A boot server is required in order to make available some network services to MPMT boards:
 
-DHCP server (required)
+* DHCP server (required)
 : U-Boot and Linux are configured by default for automatic assignment of IP address using DHCP protocol.
 
-TFTP server (required)
+* TFTP server (required)
 : U-Boot fetches by default boot files (device tree, kernel and root filesystem) using TFTP protocol.
 
-DNS server (optional)
+* DNS server (optional)
 : If boot server is also configured to be default gateway of MPMT boards a caching DNS server is 
 suggested.
 
 These server can be deployed using **dnsmasq** (https://thekelleys.org.uk/dnsmasq/doc.html).
 
-Dnsmasq example configuration file (DHCP and TFTP server)::
+Dnsmasq example configuration file (DHCP and TFTP server):
 ```
 # only operate on eth1
 interface=eth1
@@ -241,14 +247,20 @@ tftp-root=/srv/tftp
 xc3sprog is a suite of utilities for programming Xilinx FPGAs, CPLDs, and EEPROMs with the 
 Xilinx Parallel Cable and other JTAG adapters under Linux.
 
-JTAG scan
-:       xc3sprog -c ftdi
+#### JTAG scan
+```
+xc3sprog -c ftdi
+```
 
-program bitstream (.bit)
-:       xc3sprog -c ftdi file.bit -p 1 -v
+#### program bitstream (.bit)
+```
+xc3sprog -c ftdi file.bit -p 1 -v
+```
 
-program bitstream (.bin)
-:       xc3sprog -c ftdi file.bin:w:w:0:BIN -p 1 -v
+#### program bitstream (.bin)
+```
+xc3sprog -c ftdi file.bin:w:w:0:BIN -p 1 -v
+```
 
 *In order to use JTAG tools user must enable ftdi and jtag using GPIO control commands.*
 
@@ -257,8 +269,10 @@ program bitstream (.bin)
 XVC-adaptive is a Xilinx Virtual Cable (XVC) daemon with calibration features to compensate TDO 
 propagation delay on long cables. It can also be used as general XVC service on embedded devices.
 
-start XVC server
-:       xvcServer --driver FTDI --cfreq 15000000 --interface 2
+#### start XVC server
+```
+xvcServer --driver FTDI --cfreq 15000000 --interface 2
+```
 
 *The alias `start_xvc` is also available as helper to start xvc-adaptive with default parameters.*
 
@@ -279,4 +293,3 @@ sf write 0x21100000 0 ${filesize}
 tftpboot 0x21A00000 mpmt/sama/u-boot.bin
 sf write 0x21A00000 0x00040000 ${filesize}
 ```
-
