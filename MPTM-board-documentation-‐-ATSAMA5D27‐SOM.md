@@ -17,52 +17,52 @@
 
 ### Connectors
 
-JDEB1
-: UART0 from ATSAMA5D27
+#### JDEB1
+- UART0 from ATSAMA5D27
 
-JSAMA1
-: USB connection for SAM-BA programmer/debugger
+#### JSAMA1
+- USB connection for SAM-BA programmer/debugger
 
-JSD1
-: microSD socket
+#### JSD1
+- microSD socket
 
 ### Jumpers
 
-**JSAMA_JTAG**
+#### JSAMA_JTAG
 
 - nRST -> GND: reset SAMA5D27
 
-**JT3**
+#### JT3
 
 * EMMC EN: external eMMC enabled
 * EMMC DIS: external eMMC disabled
 
-**JT4**
+#### JT4
 
 * 1-2 closed: QSPI boot enabled
 * 2-3 closed: QSPI boot disabled
 
 ### GPIO
 
-**PA16 (GPIO #16)**
+#### PA16 (GPIO #16)
 
 * 0: disable FTDI controller
 * 1: enable FTDI controller
 
-**PB16 (GPIO #48)**
+#### PB16 (GPIO #48)
 
 * 0 &rarr; 1 : reset FPGA
 
-**PB20 (GPIO #52)**
+#### PB20 (GPIO #52)
 
 * 0: disable JTAG buffer
 * 1: enable JTAG buffer
 
 ### Boot order
 
-Boot order is handled by 4 registers: BUREG0, BUREG1, BUREG2, BUREG3.
+Boot order is handled by 4 registers: `BUREG0, BUREG1, BUREG2, BUREG3`.
 
-Register BSCR (BSC_CR) contains the index of BUREG register to apply. 
+Register `BSCR` (BSC_CR) contains the index of `BUREG` register to apply. 
 
 Fuse #16 contains permanent boot order.
 
