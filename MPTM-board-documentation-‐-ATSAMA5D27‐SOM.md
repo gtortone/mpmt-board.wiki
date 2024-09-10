@@ -66,11 +66,13 @@ Register `BSCR` (BSC_CR) contains the index of `BUREG` register to apply.
 
 Fuse #16 contains permanent boot order.
 
-BUREG0 default (also BUREG1, BUREG2, BUREG3)
-:       BUREG0=0x00000000 QSPI0_IOSET1,QSPI1_IOSET1,SPI0_IOSET1,SPI1_IOSET1,NFC_IOSET1,SDMMC0,SDMMC1,UART1_IOSET1,JTAG_IOSET1
+* BUREG0 default (also BUREG1, BUREG2, BUREG3)
 
-QSPI boot
-:       BUREG0=0x00060ff7 QSPI0_DISABLED,QSPI1_IOSET2,SPI0_DISABLED,SPI1_DISABLED,NFC_DISABLED,SDMMC0_DISABLED,SDMMC1_DISABLED,UART1_IOSET1,JTAG_IOSET3,EXT_MEM_BOOT
+`BUREG0=0x00000000 QSPI0_IOSET1,QSPI1_IOSET1,SPI0_IOSET1,SPI1_IOSET1,NFC_IOSET1,SDMMC0,SDMMC1,UART1_IOSET1,JTAG_IOSET1`
+
+* QSPI boot
+
+`BUREG0=0x00060ff7 QSPI0_DISABLED,QSPI1_IOSET2,SPI0_DISABLED,SPI1_DISABLED,NFC_DISABLED,SDMMC0_DISABLED,SDMMC1_DISABLED,UART1_IOSET1,JTAG_IOSET3,EXT_MEM_BOOT`
 
 ### SAM-BA utility
 
@@ -78,14 +80,14 @@ SAM-BA software provides an open set of tools for in-system programming of inter
 
 You can program your device through the JTAG, debug UART or USB interfaces.
 
-download
-: * https://www.microchip.com/en-us/development-tool/SAM-BA-In-system-Programmer
+#### download
+* https://www.microchip.com/en-us/development-tool/SAM-BA-In-system-Programmer
 
-get current boot configuration
-:       sam-ba -x ./examples/sama5d2/boot-config/show-boot-config.qml
+#### get current boot configuration
+* `sam-ba -x ./examples/sama5d2/boot-config/show-boot-config.qml`
 
-get current fuses configuration
-:       sam-ba -x ./examples/sama5d2/fuse/sama5d2-fuse.qml
+#### get current fuses configuration
+* `sam-ba -x ./examples/sama5d2/fuse/sama5d2-fuse.qml`
 
 ## Linux
 
