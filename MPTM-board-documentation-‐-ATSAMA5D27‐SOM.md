@@ -84,10 +84,14 @@ You can program your device through the JTAG, debug UART or USB interfaces.
 * https://www.microchip.com/en-us/development-tool/SAM-BA-In-system-Programmer
 
 #### get current boot configuration
-* `sam-ba -x ./examples/sama5d2/boot-config/show-boot-config.qml`
+```
+sam-ba -x ./examples/sama5d2/boot-config/show-boot-config.qml
+```
 
 #### get current fuses configuration
-* `sam-ba -x ./examples/sama5d2/fuse/sama5d2-fuse.qml`
+```
+sam-ba -x ./examples/sama5d2/fuse/sama5d2-fuse.qml
+```
 
 ## Linux
 
@@ -106,28 +110,39 @@ Linux operating system can be booted from different devices (TFTP, microSD, eMMC
 1. power-on board
 1. move DIS-BOOT jumper to position 1-2 (QSPI enabled)
 
-#### QSPI flash procedure
-erase QSPI flash
-:       sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c erase
+### QSPI flash procedure
 
-write AT91bootstrap
-:       sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c writeboot:at91bootstrap.bin -c verifyboot:at91bootstrap.bin
+#### erase QSPI flash
+```
+sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c erase
+```
 
-write U-Boot
-:       sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c write:u-boot.bin:0x00040000 -c verify:u-boot.bin:0x00040000
+#### write AT91bootstrap
+```
+sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c writeboot:at91bootstrap.bin -c verifyboot:at91bootstrap.bin
+```
+
+#### write U-Boot
+```
+sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c write:u-boot.bin:0x00040000 -c verify:u-boot.bin:0x00040000
+```
 
 *To set permanent high priority on QSPI refer to Boot mode &rarr; Permanent write of boot order*
 
 ### Boot mode
 
-Temporary write of boot order (lost on next reset/power cycle)
-:       sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:bscr:valid,bureg0
-        sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:bureg0:ext_mem_boot,sdmmc1_disabled,sdmmc0_disabled,nfc_disabled,spi1_disabled,spi0_disabled,qspi1_ioset2,qspi0_disabled,jtag_ioset3
+#### Temporary write of boot order (lost on next reset/power cycle)
+```
+sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:bscr:valid,bureg0
+sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:bureg0:ext_mem_boot,sdmmc1_disabled,sdmmc0_disabled,nfc_disabled,spi1_disabled,spi0_disabled,qspi1_ioset2,qspi0_disabled,jtag_ioset3
+```
 
-Permanent write of boot order
-:       sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:fuse:0x00460ff7
+#### Permanent write of boot order
+```
+sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:fuse:0x00460ff7
+```
 
-*configuration word: 0x00460ff7 (bit22 = 1 : Does not read BSC_CR content, Boot settings are those from the Fuse)*
+*configuration word: `0x00460ff7` (bit22 = 1 : Does not read BSC_CR content, Boot settings are those from the Fuse)*
 
 ### Operating system boot
 
