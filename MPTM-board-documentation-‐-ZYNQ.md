@@ -87,6 +87,7 @@ umount /dev/mmcblk0p1
 
 sfdisk --delete /dev/mmcblk0
 echo ",,83,*" | sfdisk /dev/mmcblk0
+umount /dev/mmcblk0p1
 
 mkfs.ext4 -F /dev/mmcblk0p1
 mkdir /target ; mount /dev/mmcblk0p1 /target
