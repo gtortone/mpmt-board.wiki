@@ -129,6 +129,13 @@ sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c write:u-boot.bin:0x00040000 -c
 
 *To set permanent high priority on QSPI refer to Boot mode &rarr; Permanent write of boot order*
 
+### eMMC setup
+
+### write Linux image
+```
+
+```
+
 ### Boot mode
 
 #### Temporary write of boot order (lost on next reset/power cycle)
@@ -144,10 +151,10 @@ sam-ba -p usb -b sama5d27-som1-ek -a bootconfig -c writecfg:fuse:0x00460ff7
 
 *configuration word: `0x00460ff7` (bit22 = 1 : Does not read BSC_CR content, Boot settings are those from the Fuse)*
 
-### Operating system boot
+### Network operating system boot (optional)
 
-In order to boot Linux operating system some files are needed: device tree, Linux kernel image and root
-file system. By default Linux root filesystem is loaded in RAM
+In order to boot Linux operating system from network some files are needed: device tree, Linux kernel image and root
+file system. By default Linux root filesystem is loaded in RAM.
 
 #### SAMA5D27 device tree
 * at91-sama5d27_som1_ek.dtb
@@ -158,18 +165,17 @@ file system. By default Linux root filesystem is loaded in RAM
 #### Root file system
 * rootfs.cpio.gz
 
-These files can be fetched by U-Boot from different media (network, microSD, eMMC). By default U-Boot try 
-to download them from network using TFTP protocol, but through UART0 (JDEB1 connector) user can interrupt 
+U-Boot will try to boot from eMMC but through UART0 (JDEB1 connector) user can interrupt 
 U-Boot autoboot hitting a key after U-Boot banner.
 
-#### boot from network (TFTP) [default]
-```
-run bootnet
-```
-
-#### boot from on-board eMMC
+#### boot from on-board eMMC [default]
 ```
 run bootmmc
+```
+
+#### boot from network (TFTP) 
+```
+run bootnet
 ```
 
 #### boot from microSD
@@ -184,7 +190,7 @@ A boot server is required in order to make available some network services to MP
 * DHCP server (required)
 : U-Boot and Linux are configured by default for automatic assignment of IP address using DHCP protocol.
 
-* TFTP server (required)
+* TFTP server (optional)
 : U-Boot fetches by default boot files (device tree, kernel and root filesystem) using TFTP protocol.
 
 * DNS server (optional)
