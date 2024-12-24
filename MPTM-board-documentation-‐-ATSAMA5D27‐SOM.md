@@ -133,7 +133,7 @@ sam-ba -p usb -b sama5d27-som1-ek -a qspiflash -c write:u-boot.bin:0x00040000 -c
 
 ### write Linux image
 ```
-
+sam-ba -p usb -b sama5d27-som1-ek -a sdmmc -c write:sama-mpmt-image-sama5d27-som1-ek-sd.rootfs.wic
 ```
 
 ### Boot mode
