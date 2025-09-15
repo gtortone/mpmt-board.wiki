@@ -102,7 +102,7 @@ cd /target ; nc -l -p 1234 | tar xfp - --warning=no-timestamp
 
 * on ZimaBoard/PC
 ```
-dd bs=16M if=zynq-mpmt-debian11.tar | nc <zynq_ip_addr> 1234
+dd bs=16M if=zynq-mpmt-debian12.tar | nc <zynq_ip_addr> 1234
 ```
 
 ### Rootfs copy (option #2)
@@ -110,7 +110,7 @@ dd bs=16M if=zynq-mpmt-debian11.tar | nc <zynq_ip_addr> 1234
 * mount reference Linux Debian image
 ```
 mount -t nfs 192.168.1.1:/srv/nfs /mnt
-losetup -o 512 /dev/loop0 /mnt/zynq-mpmt-debian11.img
+losetup -o 512 /dev/loop0 /mnt/zynq-mpmt-debian12.img
 mkdir /debian ; mount /dev/loop0 /debian
 ```
 
