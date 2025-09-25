@@ -61,6 +61,8 @@ con
 
 * after xsdb commands U-Boot should start on Zynq UART console
 
+### BOOT.BIN deployment on QSPI
+
 * using Zynq UART console flash and verify BOOT.BIN to Zynq QSPI
 ```
 dhcp
@@ -70,14 +72,14 @@ run verify_bootbin
 
 * reset Zynq with U-Boot `reset` command
 
-* after Zynq reboot break U-Boot autoboot and start Linux network boot
+## Linux deployment
+
+* after Zynq reboot break U-Boot autoboot (on UART) and start Linux network boot
 ```
 run bootnet
 ```
 
 * at this point Zynq should reboot and boot with a RAM Linux root filesystem
-
-## Linux deployment
 
 * using Zynq UART console login as root (pw: root)
 
