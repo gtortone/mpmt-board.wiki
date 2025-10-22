@@ -1,5 +1,10 @@
-# MPMT board
+# mPMT board
 
-[[ZYNQ installation|MPMT-board-documentation-‐-ZYNQ]]
+[Documentation site](https://gtortone.github.io/mpmt-board/)
 
-[[SAMA installation|MPMT-board-documentation-‐-ATSAMA5D27‐SOM]]
+
+## Old wiki
+
+* [[ZYNQ installation|MPMT-board-documentation-‐-ZYNQ]]
+* [[SAMA installation|MPMT-board-documentation-‐-ATSAMA5D27‐SOM]]
+
